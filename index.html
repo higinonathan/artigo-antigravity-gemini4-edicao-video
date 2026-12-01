@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial completo: edição de vídeo automatizada do zero com Antigravity + Gemini 4</title>
+  <meta name="description" content="Tradução integral em português do tutorial prático de Leaf Yeah! (@leaf_sanren) sobre edição automática de vídeo usando Antigravity CLI, Gemini 4 Neon, Editroom MCP e HyperFrames.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="#topo">
+        <img class="topbar-avatar" src="midia/avatar.jpg" alt="Leaf Yeah!">
+        <span class="topbar-title">Antigravity + Gemini 4: edição de vídeo do zero</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="https://x.com/leaf_sanren/status/2127390179979850070" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          <span>Original no X</span>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar tema claro ou escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="topo">
+    <aside class="toc-rail" aria-label="Sumário do artigo">
+      <nav class="toc-sticky">
+        <p class="toc-label">Neste artigo</p>
+        <ul class="toc-list">
+          <li><a class="toc-link is-active" href="#sec-01"><span class="toc-num">01</span><span>Por que o Neon edita bem</span></a></li>
+          <li><a class="toc-link" href="#sec-02"><span class="toc-num">02</span><span>Editroom automatizado</span></a></li>
+          <li><a class="toc-link" href="#sec-03"><span class="toc-num">03</span><span>Vibe Motion: 20 estilos</span></a></li>
+          <li><a class="toc-link" href="#sec-04"><span class="toc-num">04</span><span>Talking-head com ritmo</span></a></li>
+          <li><a class="toc-link" href="#sec-05"><span class="toc-num">05</span><span>Como escolher o método</span></a></li>
+          <li><a class="toc-link" href="#sec-06"><span class="toc-num">06</span><span>6 cuidados antes de abrir</span></a></li>
+          <li><a class="toc-link" href="#sec-fim"><span class="toc-num">07</span><span>Fechamento</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <article>
+        <header class="article-header">
+          <h1 class="article-title">Tutorial completo: edição de vídeo automatizada do zero com Antigravity + Gemini 4</h1>
+          <p class="article-lead-note">
+            "Como assim o Opus 5.5 é o melhor para editar vídeo? É porque ainda não aprenderam a usar o Gemini 4 direito. Texto completo com cerca de 5.000 caracteres, sem esconder nada, abrindo todo o processo."
+          </p>
+
+          <div class="author-strip">
+            <div class="author-info">
+              <img class="author-avatar" src="midia/avatar.jpg" alt="Foto de perfil de Leaf Yeah!">
+              <div>
+                <div class="author-name">Leaf Yeah!</div>
+                <div class="author-meta">
+                  <a href="https://x.com/leaf_sanren" target="_blank" rel="noopener noreferrer">@leaf_sanren</a>
+                  <span>&middot;</span>
+                  <time datetime="2026-11-30">30 de novembro de 2026</time>
+                  <span>&middot;</span>
+                  <span>Traduzido do chinês</span>
+                </div>
+              </div>
+            </div>
+            <div class="meta-pill-group">
+              <span class="meta-pill">5 vídeos locais</span>
+              <span class="meta-pill">6 imagens</span>
+              <span class="meta-pill">~12 min de leitura</span>
+            </div>
+          </div>
+
+          <figure class="cover-figure">
+            <img class="zoomable" src="midia/capa.jpg" alt="Ilustração de capa em estilo gravura de uma mesa de edição clássica com monitor e rolos de filme, acompanhada pelos ícones do Antigravity e Gemini 4">
+          </figure>
+        </header>
+
+        <div class="article-body">
+          <p>Usando o mesmo Gemini 4 para fazer vídeo, por que tem gente que entrega resultado com cara de filme animado enquanto outros saem parecendo um PowerPoint?</p>
+
+          <p>Nestas últimas duas semanas, editei dezenas de vídeos com o Gemini 4 Neon. Este aqui embaixo, desde gerar o clipe até cortar, colocar censura no rosto, adicionar trilha sonora e gravar a tela, foi todo feito pelo Antigravity operando o programa de edição sozinho. Cinco cursores de IA arrastando arquivos na linha do tempo ao mesmo tempo, e eu nem encostei no mouse:</p>
+
+          <!-- TWEET EMBED 1 -->
+          <div class="tweet-embed">
+            <div class="tweet-header">
+              <div class="tweet-author">
+                <img class="tweet-avatar" src="midia/tweet-01-avatar.jpg" alt="Avatar de Leaf Yeah!">
+                <div>
+                  <div class="tweet-name">Leaf Yeah!</div>
+                  <div class="tweet-handle">@leaf_sanren &middot; 29 nov 2026</div>
+                </div>
+              </div>
+              <a class="tweet-origin-link" href="https://x.com/leaf_sanren/status/2126886367468605682" target="_blank" rel="noopener noreferrer">Ver post no X</a>
+            </div>
+            <div class="tweet-text">
+              <p>Caramba, eu estava sendo muito bobo. A combinação definitiva hoje para criar vídeos de meme e remix para redes sociais é: Antigravity + Colab + Editroom.</p>
+              <p>Eu ainda ia editar na mão esse comparativo do vídeo com troca de rosto do Elon Musk. No fim, mandei o Antigravity chamar o Google Colab direto para gerar o vídeo e depois acionar o MCP do Editroom: 5 cursores de IA arrastando clipes em alta velocidade, tampando o rosto, gravando a tela e botando trilha, tudo automático. O resultado é este vídeo aqui.</p>
+              <p><strong>Resumo do prompt usado:</strong><br>
+              1. Extrair 3 quadros-chave do vídeo original, manter o gato grande e o cenário, trocar o protagonista pelo Elon Musk, subir uma GPU A100/L4 via <code>colab</code> CLI para rodar o MiniMax H3 (ponte entre primeiro e último frame) e desligar a máquina.<br>
+              2. Conectar ao MCP local do Editroom, abrir 5 cursores de IA para colocar o original à esquerda (com sticker de QR Code cobrindo o rosto) e o novo à direita, alinhar tudo, gravar a tela automaticamente, colocar BGM e exportar em 1.5x.</p>
+              <p><strong>Ferramentas citadas:</strong> Colab CLI oficial (<a href="https://github.com/googlecolab/google-colab-cli" target="_blank" rel="noopener noreferrer">google-colab-cli</a>, custou só 1,52 créditos) e Editroom (<a href="https://github.com/robbietilton/Editroom" target="_blank" rel="noopener noreferrer">robbietilton/Editroom</a>, gratuito e open source).</p>
+            </div>
+            <div class="tweet-media">
+              <video controls preload="metadata" playsinline poster="midia/tweet-01-video-1-poster.jpg">
+                <source src="midia/tweet-01-video-1.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
+          </div>
+
+          <p><strong>Na parte de edição, o Gemini 4 Neon já consegue ir do começo ao fim: ele sabe operar o editor de vídeo, sabe programar motion graphics, sabe cortar vídeo falando para a câmera e, quando termina, ainda assiste ao próprio corte para caçar defeitos.</strong></p>
+
+          <p>Primeiro eu vou explicar por que ele consegue editar bem. Depois, vou abrir três jeitos de editar: edição automatizada no Editroom, vídeos de motion com Vibe Motion e talking-head com avatar digital no ritmo de internet. Em cada um deles eu passo por princípio, prática, exemplos e erros para evitar, e deixo no final da seção um prompt pronto para copiar e colar no seu agente.</p>
+
+          <nav class="mobile-toc" aria-label="Índice rápido">
+            <p class="mobile-toc-title">Índice do tutorial</p>
+            <ol>
+              <li><a href="#sec-01">Ideia central: por que o Gemini 4 Neon consegue editar bem</a></li>
+              <li><a href="#sec-02">Método 1: edição automatizada no Editroom, a maior ameaça ao CapCut</a></li>
+              <li><a href="#sec-03">Método 2: Vibe Motion, 20 estilos de animação com uma frase</a></li>
+              <li><a href="#sec-04">Método 3: talking-head com avatar digital, basta dar um vídeo de referência</a></li>
+              <li><a href="#sec-05">Como escolher entre os três métodos</a></li>
+              <li><a href="#sec-06">6 cuidados antes de começar (com comando de um clique)</a></li>
+            </ol>
+          </nav>
+
+          <!-- SECTION 01 -->
+          <h2 id="sec-01"><span class="sec-num">01</span>Ideia central: por que o Gemini 4 Neon consegue editar bem</h2>
+
+          <h3>Ele tem duas mãos</h3>
+          <p>Antes de tudo, vale esclarecer uma confusão comum: o Gemini 4 Neon não gera vídeo do nada. Modelos como Veo e Seedance recebem uma frase e cospem imagem em movimento. O Neon é um modelo de linguagem grande, então o que sai dele é só texto e código.</p>
+          <p>Para editar vídeo, ele trabalha com duas mãos:</p>
+          <ul>
+            <li><strong>Escreve código para desenhar a tela.</strong> Animações, legendas, adesivos e transições viram uma página web; depois um programa fotografa essa página 60 vezes por segundo e junta tudo num MP4. O framework que eu uso é o <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">HyperFrames</a>, projeto open source da HeyGen feito exatamente para transformar páginas web em vídeo quadro a quadro.</li>
+            <li><strong>Opera o software de edição.</strong> Vídeo principal, B-roll e música de fundo (materiais que você já tem prontos) entram pela interface aberta do editor: ele importa, arrasta para as trilhas, corta, coloca transição e exporta.</li>
+          </ul>
+          <p>Essas duas mãos o Opus e o Codex também têm. Onde o Neon abre vantagem de verdade é nos olhos.</p>
+
+          <h3>Os olhos dele são o diferencial: ele assiste ao vídeo direto</h3>
+          <p>Quando modelos como Claude e Codex olham para um vídeo, eles primeiro fatiam tudo em várias capturas de tela e olham imagem por imagem. O que aconteceu entre uma captura e outra, eles não enxergam. Se a legenda entrou quicando ou deslizando, se a câmera aproximou ou afastou, em qual batida aconteceu o corte, fica tudo no chute.</p>
+          <p>A família Gemini lê o vídeo direto. Movimento, ritmo, deslocamento de câmera e a relação entre a frase falada e o que aparece na tela: ele entende tudo isso.</p>
+          <p><strong>O mais difícil na edição nunca foi mexer nas ferramentas, e sim enxergar onde está ruim.</strong> O Neon juntou "colocar a mão na massa" e "assistir ao corte" dentro do mesmo modelo. Os três métodos a seguir se apoiam exatamente nisso.</p>
+
+          <h3>Por que o Neon</h3>
+          <p>O Gemini 4 tem quatro versões: Neon, Carbon, Argon e Hydrogen. O @zjucat7 testou na prática: para escrever textos e roteiros o Carbon se sai melhor; para animação e motion graphics o Neon é mais forte. Editar vídeo é, no fundo, trabalho de ritmo visual e movimento, então neste guia inteiro eu uso o Neon.</p>
+
+          <!-- SECTION 02 -->
+          <h2 id="sec-02"><span class="sec-num">02</span>Método 1: edição automatizada no Editroom, a maior ameaça ao CapCut</h2>
+
+          <h3>Princípio: dar para a IA um controle remoto do editor</h3>
+          <p>O <a href="https://github.com/robbietilton/Editroom" target="_blank" rel="noopener noreferrer">Editroom</a> é um editor de vídeo gratuito e open source criado por Robbie Tilton. A interface lembra bastante a do CapCut: biblioteca de mídia, janela de prévia e linha do tempo com várias trilhas.</p>
+          <p>O que faz diferença nele é já vir com <strong>MCP embutido. Pense no MCP como um controle remoto cheio de botões para a IA</strong>: importar clipe, jogar na trilha, cortar, ajustar posição, inserir título, aplicar transição, exportar. Cada ação é um botão, são mais de 40 ao todo, e a IA aperta direto.</p>
+          <p>Veja primeiro a demonstração que o próprio criador postou, já impressiona bastante:</p>
+
+          <!-- TWEET EMBED 2 -->
+          <div class="tweet-embed">
+            <div class="tweet-header">
+              <div class="tweet-author">
+                <img class="tweet-avatar" src="midia/tweet-02-avatar.jpg" alt="Avatar de Robbie Tilton">
+                <div>
+                  <div class="tweet-name">Robbie Tilton</div>
+                  <div class="tweet-handle">@robbietilton &middot; 24 nov 2026</div>
+                </div>
+              </div>
+              <a class="tweet-origin-link" href="https://x.com/robbietilton/status/2125248682710954080" target="_blank" rel="noopener noreferrer">Ver post no X</a>
+            </div>
+            <div class="tweet-text">
+              <p>Criei um editor de vídeo que permite cortar na mão ou com agentes de IA. O nome é Editroom (<a href="http://robbietilton.com/editroom" target="_blank" rel="noopener noreferrer">robbietilton.com/editroom</a>).</p>
+              <p>É 100% gratuito e open source. Fiz para mim porque achava o iMovie limitado demais, o Resolve complicado demais e o Premiere pesado demais. Inclui correção de cor + LUTs (HDR e Log), rampa de velocidade, transições, legendas automáticas palavra por palavra, busca de cenas pelo áudio ou imagem, edição por IA e servidor MCP integrado.</p>
+              <p>O Editroom pesa 23 MB. O Premiere pesa 6,95 GB, o Resolve 6,34 GB e o iMovie 4,29 GB.</p>
+            </div>
+            <div class="tweet-media">
+              <video controls preload="metadata" playsinline poster="midia/tweet-02-video-1-poster.jpg">
+                <source src="midia/tweet-02-video-1.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
+          </div>
+
+          <p>Tratamento de cor, variação de velocidade, transições, legenda automática palavra por palavra, busca de material pelo conteúdo da cena: tudo que um editor precisa está lá, e o aplicativo inteiro ocupa só 23 MB (o Premiere pede 6,95 GB).</p>
+          <p>Teve gente perguntando se isso é aquele esquema de Computer Use que tira print da tela e simula cliques de mouse. Não é. Ele aciona os comandos direto, rápido e sem errar o alvo. Os cursores que você vê na gravação de tela são apenas o Editroom desenhando visualmente o que a IA está fazendo.</p>
+          <p>Falando abertamente, a melhor parte desse método se resume a uma frase: <strong>você explica em português claro como quer o vídeo, e ele aciona as ferramentas para montar.</strong> No fim, o que ele te entrega é uma linha do tempo aberta. Se não gostou de algo, basta puxar com o mouse, igualzinho a continuar uma edição que você mesmo começou.</p>
+          <p>Mais uma observação minha: esse método exige menos do modelo. Como não precisa escrever código (é basicamente apertar comandos), na teoria qualquer agente que conecte em MCP consegue editar, sem nem precisar jogar o esforço do modelo no máximo. A vantagem do Neon aqui é assistir aos clipes e saber exatamente que trecho entra em qual lugar.</p>
+
+          <h3>Na prática: dois passos para conectar</h3>
+          <p>Primeiro passo: baixe o Editroom e deixe o aplicativo aberto (o MCP precisa do app rodando para aceitar conexão).</p>
+          <p>Segundo passo: mande este comando para o Antigravity:</p>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-lang">Prompt de configuração · Editroom MCP</span>
+              <button class="copy-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre>Conecte ao servidor MCP local do Editroom neste computador.
+Use exatamente o comando abaixo para registrar um servidor MCP stdio chamado editroom:
+"/Applications/Editroom.app/Contents/MacOS/Editroom" --mcp
+Depois de registrar, verifique se o editroom está ativo e visível para uso.</pre>
+          </div>
+
+          <p>Conectou? A partir daí é só descrever o que você quer.</p>
+
+          <h3>Exemplos que eu rodei, do simples ao completo</h3>
+          <ul>
+            <li><strong>Comparativo lado a lado.</strong> Vídeo original à esquerda, vídeo final à direita, título no topo e áudio duplicado do original no mudo. Ótimo para postar antes e depois no X.</li>
+            <li><strong>Talking-head com várias trilhas.</strong> Vídeo principal falando para a câmera, stickers animados, legendas com fundo transparente, música de fundo e efeitos sonoros: dezenas de camadas separadas, pedi para distribuir entre as trilhas V1 a V4 e A1 a A3 no tempo certo. Dez cursores arrastando juntos terminaram em 19 segundos.</li>
+            <li><strong>Gerar + editar de ponta a ponta.</strong> Primeiro o Antigravity chama outras ferramentas para gerar as cenas, depois entra no Editroom para censurar rostos, montar o comparativo, colocar música e gravar a tela. Tudo sem eu tocar no mouse.</li>
+          </ul>
+          <p>Os 10 cursores são o Antigravity abrindo 10 conexões simultâneas, cada uma cuidando de algumas trilhas. O Editroom pinta um cursor de cada cor para cada conexão, dando a impressão de 10 IAs trabalhando juntas na mesma mesa.</p>
+          <p>Esses três foram só o que eu testei. Com os mais de 40 comandos disponíveis, você pede e ele combina: corte seco removendo silêncios, troca de cena na batida da música, título em cada bloco ou ajuste de cor em lote.</p>
+
+          <h3>Erros para evitar</h3>
+          <p>Estes problemas apareceram nos nossos testes:</p>
+          <ul>
+            <li><strong>Erro de transição "Nothing ends where this clip starts":</strong> faltou 1 frame para o fim de um clipe encostar no início do outro. Peça para alinhar cada duração em números inteiros de frames (em 24 fps, usar 2,5 s ou 4 s exatos).</li>
+            <li><strong>Imagem sumiu da tela e ficou preta:</strong> o parâmetro de posição usa proporção, não pixels. Zero é o centro, <code>-0.25</code> é o centro da metade esquerda e <code>0.25</code> é o centro da metade direita.</li>
+            <li><strong>Abriu cheio de trilhas vazias:</strong> o Editroom restaura automaticamente o último projeto. Antes de começar, peça para fechar o Editroom, mover a pasta de recuperação para fora e abrir de novo.</li>
+            <li><strong>Clipe sumiu na mesma trilha:</strong> se a duração real do arquivo for 1 frame maior do que a marcada na timeline, os clipes colidem. Peça para medir a duração exata de cada arquivo antes e informar esse tempo ao posicionar.</li>
+            <li><strong>Vários cursores inserindo vídeos com áudio ao mesmo tempo geram falhas no som:</strong> para garantir áudio limpo, extraia o som separado e coloque em uma trilha de áudio própria.</li>
+            <li><strong>Acabamento um pouco grosso:</strong> na primeira vez que mandei editar um avatar digital, ficaram alguns buracos vazios no meio da trilha principal, algo que eu não gosto. Como ele entrega a timeline aberta, bastou arrastar dois clipes na mão e estava resolvido.</li>
+          </ul>
+
+          <h3>Prompt pronto para levar</h3>
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-lang">Prompt · Edição no Editroom MCP</span>
+              <button class="copy-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre>Conecte ao MCP local do Editroom (comando acima). Em seguida, leia todos os arquivos dentro de &lt;pasta-de-materiais&gt; e edite seguindo estas instruções: &lt;descreva em português direto como quer o vídeo, por exemplo: vídeo principal na V1 sem pausas longas nem repetições; título grande para cada palavra-chave; BGM na A2 baixando o volume quando a pessoa falar&gt;.
+Abra 5 clientes MCP simultâneos dividindo o trabalho entre as trilhas. Antes de posicionar, meça a duração real de cada clipe e alinhe os encontros das transições em frames inteiros. Quando terminar, dê play do início para eu assistir e não exporte ainda, porque quero fazer ajustes manuais.</pre>
+          </div>
+
+          <!-- SECTION 03 -->
+          <h2 id="sec-03"><span class="sec-num">03</span>Método 2: Vibe Motion, 20 estilos de animação com uma frase</h2>
+
+          <p>Assista a este vídeo primeiro. Eu passei só uma direção em uma frase e deixei por conta dele: num vídeo de 22 segundos ele encaixou 20 estilos diferentes de motion graphics, com um cursor clicando e ampliando 4 painéis em sequência:</p>
+
+          <figure class="media-figure">
+            <video controls preload="metadata" playsinline poster="midia/video-04-poster.jpg">
+              <source src="midia/video-04.mp4" type="video/mp4">
+              Seu navegador não suporta a reprodução deste vídeo.
+            </video>
+            <figcaption class="media-caption">
+              <span>Parede com 20 estilos de motion graphics gerada via código em HyperFrames (22 segundos, 1080p).</span>
+            </figcaption>
+          </figure>
+
+          <p>Este outro vídeo também entra na mesma categoria. O autor original, @aura_uniiiii, fez a mesma cena usando quatro técnicas diferentes. Eu joguei o vídeo dele para o Neon, e o modelo recriou quadro a quadro:</p>
+
+          <!-- TWEET EMBED 3 -->
+          <div class="tweet-embed">
+            <div class="tweet-header">
+              <div class="tweet-author">
+                <img class="tweet-avatar" src="midia/tweet-03-avatar.jpg" alt="Avatar de Leaf Yeah!">
+                <div>
+                  <div class="tweet-name">Leaf Yeah!</div>
+                  <div class="tweet-handle">@leaf_sanren &middot; 28 nov 2026</div>
+                </div>
+              </div>
+              <a class="tweet-origin-link" href="https://x.com/leaf_sanren/status/2126625397966352487" target="_blank" rel="noopener noreferrer">Ver post no X</a>
+            </div>
+            <div class="tweet-text">
+              <p>Usando o mesmo Gemini 4 para vídeo, por que alguns parecem filme de animação e outros parecem PowerPoint? Aqui está a réplica completa feita pelo Gemini 4 Neon (High) das quatro abordagens técnicas para a mesma cena. Sem prompt elaborado, só entreguei o vídeo de referência direto.</p>
+              <p>O impressionante no Gemini 4 é entender o vídeo por baixo dos panos e reconstruir 1 para 1. Acho que ele nem rodou Three.js nem Blender de verdade; simulou os quatro visuais usando código local (Python, Motion, HyperFrames).</p>
+            </div>
+            <div class="tweet-media">
+              <video controls preload="metadata" playsinline poster="midia/tweet-03-video-1-poster.jpg">
+                <source src="midia/tweet-03-video-1.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
+          </div>
+
+          <h3>Princípio: o mesmo modelo muda de visual quando muda o jeito de desenhar</h3>
+          <p>"Vibe Motion" é um termo que vi num vídeo do @zjucat7, parecido com a ideia de Vibe Coding: você só diz que efeito quer ver na tela e deixa o código inteiro nas mãos da IA.</p>
+          <p>Cada quadro de um vídeo de motion é desenhado por código. Trocando o jeito de desenhar, você troca o acabamento visual:</p>
+          <ul>
+            <li><strong>Canvas 2D:</strong> uma prancheta na página web para traçar linhas, círculos, cores e texto. Pixel art, ilustração chapada e gráficos de dados saem daqui.</li>
+            <li><strong>Elementos web:</strong> botões, cartões, textos e ícones com física de mola. Fica ótimo em vídeos de interface de produto e apresentações comerciais.</li>
+            <li><strong>3D:</strong> modelos, luzes e câmera montados em código, com a câmera entrando na cena ou girando em volta do objeto.</li>
+            <li><strong>Efeitos de placa de vídeo (shaders):</strong> brilho, partículas, refração de vidro e granulação de filme.</li>
+          </ul>
+          <p>O detalhe curioso: na parede de 20 estilos, aqueles prismas, o globo terrestre e os cacos de vidro que parecem 3D foram todos calculados por fórmulas matemáticas num canvas 2D. Como meu notebook só tem 8 GB de memória RAM, abrir vários canvas 3D reais travaria a máquina, então o próprio modelo trocou a abordagem. No vídeo das quatro colunas aconteceu algo parecido: elas imitam o visual de Python, Motion Canvas, Three.js e Blender, mas suspeito que ele nem chegou a rodar Three.js ou Blender de fato, só reproduziu a estética de cada um em código.</p>
+          <p><strong>Você não precisa decorar o nome técnico desses métodos. Basta saber que esses estilos existem e dizer qual visual quer.</strong></p>
+
+          <h3>Na prática: cinco passos no Antigravity CLI</h3>
+          <p>Aprendi a base desse fluxo assistindo ao <a href="https://v.douyin.com/oqIydHnUH94/" target="_blank" rel="noopener noreferrer">tutorial do @zjucat7 no Douyin</a>. Eu faço o processo todo pelo Antigravity CLI (no terminal) por três motivos:</p>
+          <ul>
+            <li><strong>Você acompanha tudo ao vivo.</strong> Cada ferramenta chamada, cada arquivo editado e o número do frame sendo renderizado passam na tela do terminal. Se travar, você percebe na hora em vez de ficar esperando no escuro.</li>
+            <li><strong>Aguenta tarefas longas.</strong> Criar um vídeo de motion envolve escrever código, renderizar, assistir e corrigir por várias rodadas. No terminal, junto com o comando de atalho que deixei no fim do artigo, você dispara e deixa rodar.</li>
+            <li><strong>Um vídeo por pasta.</strong> Arquivos brutos, código e vídeo pronto ficam no mesmo diretório. Salvando cada versão no git, basta uma frase para voltar a qualquer etapa anterior.</li>
+          </ul>
+
+          <p>Meus cinco passos:</p>
+          <ol>
+            <li><strong>Escolha uma referência visual.</strong> Um vídeo de animação que você curte ou um repositório open source de motion (listei alguns logo abaixo). Mostrar referência funciona muito melhor do que tentar explicar tudo em texto.</li>
+            <li><strong>Peça a primeira versão.</strong> Entregue a referência junto com o básico: tema, duração e formato (horizontal ou vertical).</li>
+            <li><strong>Assista e peça ajustes.</strong> Os problemas mais comuns na primeira versão são texto pequeno demais, câmera parada demais e movimento engasgado. Diga direto o que incomodou.</li>
+            <li><strong>Gostou? Salve e limpe o contexto antes da próxima etapa.</strong> Peça um commit no git e rode <code>/clear</code> para não carregar a conversa do visual para a fase seguinte.</li>
+            <li><strong>Coloque som.</strong> Instale a sound skill do <code>vibe-motion</code> (somente na pasta do projeto atual). Ele mesmo procura efeitos sonoros em bibliotecas abertas e monta uma trilha de fundo.</li>
+          </ol>
+
+          <h3>Repositórios open source para usar como base</h3>
+          <div class="repo-list">
+            <a class="repo-item" href="https://github.com/vibe-motion/skills" target="_blank" rel="noopener noreferrer">
+              <div class="repo-top">
+                <span class="repo-name">vibe-motion/skills</span>
+                <span class="repo-badge">2.059 stars</span>
+              </div>
+              <p class="repo-desc">Pacote de skills de motion e áudio. Efeitos prontos como holofote, gráfico de velas e globo 3D para puxar e usar.</p>
+            </a>
+            <a class="repo-item" href="https://github.com/heygen-com/hyperframes-launches" target="_blank" rel="noopener noreferrer">
+              <div class="repo-top">
+                <span class="repo-name">heygen-com/hyperframes-launches</span>
+                <span class="repo-badge">704 stars</span>
+              </div>
+              <p class="repo-desc">Código-fonte completo dos vídeos de lançamento da própria HeyGen. Ótimo para estudar como montar cenas de produto.</p>
+            </a>
+            <a class="repo-item" href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener noreferrer">
+              <div class="repo-top">
+                <span class="repo-name">Vincentwei1021/video-shotcraft</span>
+                <span class="repo-badge">23 mil stars</span>
+              </div>
+              <p class="repo-desc">Catálogo de receitas de câmera organizado por @VincentWei93: 124 fichas e 150 prévias de movimento. Foi feito para Remotion, mas a lógica vai direto para o HyperFrames.</p>
+            </a>
+            <a class="repo-item" href="https://motionface.cc/" target="_blank" rel="noopener noreferrer">
+              <div class="repo-top">
+                <span class="repo-name">Motion Face</span>
+                <span class="repo-badge">Site de referência</span>
+              </div>
+              <p class="repo-desc">Galeria navegável por estilo visual. Gostou de algum efeito, basta copiar o endereço do repositório.</p>
+            </a>
+          </div>
+
+          <h3>Exemplo real: ele assistiu e corrigiu o próprio erro</h3>
+          <p>Na primeira versão da parede com 20 estilos, o modelo renderizou, tirou alguns prints para conferir e achou 3 problemas sozinho: as letras finais da palavra grande "KEYFRAMES" estavam batendo na caixa vermelha à direita; depois do zoom, o cursor do mouse ficou parado bem no canto do cartão tampando a arte; e um dos quadros saiu em branco no instante da captura. Ele mesmo arrumou tudo:</p>
+
+          <figure class="media-figure">
+            <img class="zoomable" src="midia/imagem-03.jpg" alt="Comparação lado a lado da parede de motion: à esquerda, as letras finais de KEYFRAMES invadem a caixa vermelha e o cursor está sobre o cartão; à direita, o texto tem folga limpa e o cursor saiu do cartão">
+            <figcaption class="media-caption">
+              <span>Antes (esquerda) e depois (direita) da revisão automática feita pelo próprio Gemini 4 Neon. Clique para ampliar.</span>
+            </figcaption>
+          </figure>
+
+          <p>São detalhes pequenos olhando isolado, mas são exatamente eles que entregam "vídeo feito por IA". Colocar no prompt "antes de entregar, tire prints para conferir você mesmo" já resolve quase tudo.</p>
+
+          <h3>Erros para evitar</h3>
+          <ul>
+            <li><strong>Renderize um vídeo por vez e evite abrir vários canvas 3D.</strong> Em computadores com pouca RAM, avise logo: "desenhe em canvas 2D".</li>
+            <li><strong>Animações em loop podem cair num frame vazio na hora do print.</strong> Peça para checar se cada quadro tem conteúdo visível no momento da captura.</li>
+            <li><strong>Texto pequeno, câmera travada e movimento engasgado:</strong> esses são os três defeitos mais frequentes da primeira versão. Olhe para eles primeiro na revisão.</li>
+            <li><strong>Improviso livre tem limite de gosto.</strong> A parede de 20 estilos ficou correta tecnicamente, mas com cores carregadas e informação demais. Quando quiser uma estética específica, entregar um repositório ou vídeo de referência rende muito mais do que tentar descrever.</li>
+          </ul>
+
+          <h3>Prompt pronto para levar</h3>
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-lang">Prompt · Vibe Motion no HyperFrames</span>
+              <button class="copy-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre>Crie com HyperFrames um vídeo de motion graphics de &lt;duração&gt; segundos, formato &lt;proporção, ex: 16:9 ou 9:16&gt;, sobre o tema &lt;tema&gt;.
+Referência visual: &lt;URL do repositório ou caminho do vídeo de referência&gt;. Analise primeiro paleta de cores, enquadramento e ritmo das animações, e reproduza esse padrão visual.
+Meu computador tem pouca memória RAM, então priorize canvas 2D e não abra múltiplos canvas 3D.
+Antes de renderizar a versão final, tire capturas nos momentos-chave e confira se há texto vazando ou batendo em outros elementos, frames em branco ou fonte pequena demais. Corrija tudo e só então gere o MP4 final.
+Por último, instale a sound skill do vibe-motion apenas na pasta deste projeto e adicione efeitos sonoros e BGM.</pre>
+          </div>
+
+          <!-- SECTION 04 -->
+          <h2 id="sec-04"><span class="sec-num">04</span>Método 3: talking-head com avatar digital, basta dar um vídeo de referência</h2>
+
+          <h3>Antes, cada estilo exigia montar uma esteira inteira</h3>
+          <p>Para fazer a IA editar vídeos falando para a câmera com ritmo de internet, antes a gente montava uma pipeline inteira na unha, como no projeto open source <a href="https://github.com/YeJe-cpu/SeeCut" target="_blank" rel="noopener noreferrer">SeeCut</a>.</p>
+          <p>Foram dias juntando boas ideias de vários lugares para ensinar um único estilo de edição para a IA: qual frase pedia cartão, quando entrava texto grande, quais cores usar, onde ficava a legenda, tudo escrito em regras fixas.</p>
+          <p>Funcionava bem, mas só sabia fazer aquele estilo. Quis mudar a cara do vídeo? Tinha que montar outra esteira do zero.</p>
+
+          <h3>Agora basta mostrar um vídeo de referência</h3>
+          <p>Desta vez, eu queria editar no estilo revista comercial do Gouge (@pyang1235005). Os vídeos dele são editados na mão mesmo, com nível de entrega de campanha paga. Eu não escrevi regra nenhuma: joguei o vídeo dele direto para o Neon.</p>
+          <p>O vídeo original do Gouge está aqui:</p>
+
+          <!-- TWEET EMBED 4 -->
+          <div class="tweet-embed">
+            <div class="tweet-header">
+              <div class="tweet-author">
+                <img class="tweet-avatar" src="midia/tweet-04-avatar.jpg" alt="Avatar de Leaf Yeah!">
+                <div>
+                  <div class="tweet-name">Leaf Yeah!</div>
+                  <div class="tweet-handle">@leaf_sanren &middot; 30 jul 2026</div>
+                </div>
+              </div>
+              <a class="tweet-origin-link" href="https://x.com/leaf_sanren/status/2082684917390205321" target="_blank" rel="noopener noreferrer">Ver post no X</a>
+            </div>
+            <div class="tweet-text">
+              <p>Caramba, esse vídeo do Gouge (@pyang1235005) ficou absurdo, e ainda é trabalho comercial! Com essa qualidade de entrega, cobra caro aí, senão não sobra espaço para a gente. Pior que eu achei que ele tinha algum segredo escondido de IA, e ele me disse que editou tudo na mão, à moda antiga.</p>
+            </div>
+            <div class="tweet-media">
+              <video controls preload="metadata" playsinline poster="midia/tweet-04-video-1-poster.jpg">
+                <source src="midia/tweet-04-video-1.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
+          </div>
+
+          <p>O material que eu queria editar era um avatar digital de 18 segundos feito na HeyGen, com o meu rosto e voz sintética. O arquivo bruto era só eu olhando para a câmera e falando, sem nada na tela.</p>
+          <p>Na fileira de cima está o vídeo original do Gouge. Na fileira de baixo, o corte que o Neon entregou depois de assistir à referência:</p>
+
+          <figure class="media-figure">
+            <img class="zoomable" src="midia/imagem-05.jpg" alt="Grade comparativa de 8 quadros: fileira superior mostra o vídeo original do Gouge; fileira inferior mostra a edição feita pelo Gemini 4 Neon replicando paleta, colagens e ritmo">
+            <figcaption class="media-caption">
+              <span>Em cima: vídeo de referência do Gouge. Embaixo: corte final de 18 segundos gerado pelo Gemini 4 Neon. Clique para ampliar.</span>
+            </figcaption>
+          </figure>
+
+          <p>Em 18 segundos, ele trocou de cena 6 vezes. Legendas, stickers, B-roll, efeitos sonoros e música de fundo: fez tudo sozinho.</p>
+
+          <div class="note-box">
+            <strong>Aviso importante:</strong> aqui ele replica o estilo e o ritmo, não quadro por quadro. O assunto da minha fala e o do Gouge são diferentes, e o tamanho das frases também muda. O que ele absorveu foi: que tipo de frase pede que tipo de visual, de quantos em quantos segundos trocar de cena, e quais cores e texturas usar.
+          </div>
+
+          <h3>Princípio: ele transformou o vídeo de referência em regras</h3>
+          <p>Depois de assistir ao vídeo do Gouge, o próprio Neon extraiu estas diretrizes:</p>
+          <ul>
+            <li>Usar só 3 cores principais: amarelo-mostarda, azul-marinho escuro e vermelho-telha.</li>
+            <li>Frases irônicas ou de crítica entram com colagem de jornal reticulada sobre fundo amarelo, com cadência travada estilo stop-motion.</li>
+            <li>Frases de comparação entram sobre fundo azul-marinho, duas telas inclinadas (em cima e embaixo) e um "VS" no meio.</li>
+            <li>Virada de capítulo toma a tela inteira em vermelho com um número gigante "01".</li>
+            <li>Quando a pessoa está na câmera, o quadro fica limpo e qualquer adesivo entra na altura do peito, sem tampar o rosto.</li>
+          </ul>
+          <p>Para o efeito de colagem no fundo amarelo, o próprio Gouge liberou o código aberto numa skill (<a href="https://github.com/pyang5166/gbro-collage-broll" target="_blank" rel="noopener noreferrer">gbro-collage-broll</a>), e o Neon também leu a estrutura dela.</p>
+          <p><strong>O que antes exigia escrever uma skill inteira de regras, agora ele assiste uma vez e destrincha sozinho.</strong> É exatamente a vantagem dos olhos que eu falei na seção 01.</p>
+          <p>Para decidir o corte depois de extrair as regras, usei a lógica que o @xilo2991 explicou no tutorial viral dele de edição: dividir tudo entre cenas de pessoa (A-roll, câmera cheia) e cenas de assunto (B-roll, gráficos, comparativos, prints), alternando entre as duas. Quem assiste vê novidade a cada poucos segundos, e a IA só precisa decidir a cada frase se vai de A ou de B, o que deixa o corte bem mais preciso.</p>
+
+          <h3>Na prática: quatro etapas</h3>
+          <ol>
+            <li><strong>Alinhamento na linha do tempo.</strong> Converta a fala em marcações palavra por palavra com precisão de milissegundos. Assim, um carimbo vermelho de "golpe" bate exatamente no segundo 4,28, no instante exato em que a palavra sai da boca.</li>
+            <li><strong>Planilha de decupagem visual.</strong> Peça para ele atuar como diretor e quebrar cada frase em uma tabela de cenas: início e fim, palavra-gatilho, A-roll ou B-roll, o que aparece na tela e qual efeito sonoro entra. <strong>Revise essa tabela antes de renderizar</strong>: confira se A e B estão alternando e se o B-roll não ficou repetitivo. Corrigir na tabela custa muito menos do que corrigir depois de renderizado.</li>
+            <li><strong>Montagem do projeto.</strong> Execute cena por cena seguindo a tabela. O vídeo bruto da pessoa precisa rodar no player nativo do HyperFrames para não perder sincronia labial. Aquele recorte meu em preto e branco no B-roll veio de um único frame do vídeo bruto, recortado com o removedor de fundo nativo do macOS e coberto com textura reticulada de jornal. Custo zero e com o meu próprio rosto.</li>
+            <li><strong>Revisão assistindo ao corte.</strong> Terminou a primeira versão, peça para tirar um print de cada cena procurando defeitos. Um dos erros que ele pegou sozinho: o carimbo vermelho caiu baixo demais e tampou meus olhos no adesivo. Na segunda versão, ele subiu o carimbo para cima das tirinhas de promessa:</li>
+          </ol>
+
+          <figure class="media-figure">
+            <img class="zoomable" src="midia/imagem-02.jpg" alt="Comparação lado a lado do B-roll amarelo: à esquerda o carimbo vermelho tapa os olhos do apresentador; à direita o carimbo foi movido para cima deixando o rosto livre">
+            <figcaption class="media-caption">
+              <span>Autocorreção de enquadramento: à esquerda o carimbo tampava o rosto; à direita o Neon subiu o carimbo e liberou os olhos. Clique para ampliar.</span>
+            </figcaption>
+          </figure>
+
+          <p>O áudio também foi todo montado por ele: efeitos sonoros, música de fundo, redução automática do volume da música na hora da fala e nivelamento final de volume, sem gastar um centavo.</p>
+
+          <h3>Erros para evitar</h3>
+          <ul>
+            <li><strong>Sincronize na palavra-chave, não no começo da frase.</strong> Se marcar no início da frase, todas as animações do vídeo inteiro vão entrar adiantadas.</li>
+            <li><strong>Não transforme o vídeo bruto em sequência de imagens.</strong> Use sempre o player nativo do framework, senão a boca sai fora do áudio.</li>
+            <li><strong>Print parado não mostra engasgo nem áudio atrasado.</strong> Depois de renderizar o MP4 final, mande o modelo assistir ao vídeo inteiro do começo ao fim, e assista você também.</li>
+            <li><strong>Pode ficar parecido demais com a referência.</strong> Neste teste, paleta, colagem e texto gigante vieram quase direto do Gouge. Para treinar é ótimo, mas num canal fixo vale trocar a paleta e os elementos pela sua própria identidade depois de extrair as regras.</li>
+          </ul>
+
+          <h3>Prompt pronto para levar</h3>
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-lang">Prompt · Talking-head com estilo de referência</span>
+              <button class="copy-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre>1. Use faster-whisper para transcrever &lt;fala.mp4&gt; palavra por palavra com precisão de milissegundos. Todos os cortes, textos na tela e efeitos sonoros devem bater no instante exato em que a palavra-chave é falada.
+2. Assista ao vídeo de referência &lt;referencia.mp4&gt; e transforme o estilo dele em regras claras: quantas cores usa, qual visual entra para cada tipo de frase, onde ficam legendas e stickers e qual é o ritmo de cortes.
+3. Com a transcrição e as regras em mãos, monte uma Tabela de Decupagem Visual: alterne câmera cheia (A-roll) e B-roll a cada 2 a 3,5 segundos, sem repetir mais de 2 cenas seguidas do mesmo tipo; não cubra o rosto com adesivos nas cenas de câmera; defina o efeito sonoro de cada corte e ênfase. Me mostre a tabela antes de construir.
+4. Seguindo a tabela, monte no HyperFrames em 1080x1920 a 60 fps (vertical). Reproduza o vídeo original pelo player nativo para manter a sincronia labial; pegue um frame do meu rosto de frente, recorte o fundo (recorte de retrato do macOS) e aplique textura reticulada de jornal.
+5. Não me entregue a primeira versão direto: tire um print de cada cena e confira texto vazando, elementos se sobrepondo, rosto tampado ou bordas pretas. Corrija e gere o MP4 final, depois assista do início ao fim para confirmar áudio e vídeo sincronizados. Finalize com efeitos sonoros e BGM baixando o volume durante a fala.</pre>
+          </div>
+
+          <!-- SECTION 05 -->
+          <h2 id="sec-05"><span class="sec-num">05</span>Como escolher entre os três métodos</h2>
+
+          <p>Escolha conforme o material que você tem na mão e o tipo de arquivo que quer receber no final (compilado na prática a partir de dezenas de vídeos editados nestas duas semanas):</p>
+
+          <div class="board-grid">
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">01</span>
+                <span class="board-tag-pill tone-blue">Entrega timeline</span>
+              </div>
+              <h3 class="board-title">Editroom automatizado</h3>
+              <p class="board-sub">Ele edita no programa e você continua ajustando</p>
+              <div class="board-chips">
+                <span class="board-chip">Editor open source</span>
+                <span class="board-chip">MCP</span>
+                <span class="board-chip">Múltiplos cursores</span>
+              </div>
+              <p class="board-body">Importar arquivos, distribuir nas trilhas, cortar, aplicar transições e exportar: <strong>dá para editar só descrevendo o que quer</strong>. O resultado é um projeto editável, então mudar uma palavra não pede nova renderização.</p>
+              <p class="board-foot">Indicado para: juntar vários clipes, comparativos, talking-head com várias trilhas e quando você quer dar o toque final na mão.</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">02</span>
+                <span class="board-tag-pill tone-purple">Entrega MP4</span>
+              </div>
+              <h3 class="board-title">Vibe Motion (animação)</h3>
+              <p class="board-sub">Todo o visual é desenhado em código</p>
+              <div class="board-chips">
+                <span class="board-chip">HyperFrames</span>
+                <span class="board-chip">Remotion</span>
+                <span class="board-chip">Bibliotecas open source</span>
+              </div>
+              <p class="board-body">Uma frase gera uma sequência caprichada de motion graphics; <strong>cabem 20 estilos diferentes num único vídeo</strong>. Para alterar detalhes, precisa editar o código e renderizar de novo.</p>
+              <p class="board-foot">Indicado para: aberturas, blocos de B-roll, vídeos promocionais de produto e peças visuais de impacto.</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">03</span>
+                <span class="board-tag-pill tone-amber">Entrega MP4</span>
+              </div>
+              <h3 class="board-title">Talking-head com ritmo</h3>
+              <p class="board-sub">Mostra uma referência, ele destrincha o estilo e edita</p>
+              <div class="board-chips">
+                <span class="board-chip">Alinhamento de fala</span>
+                <span class="board-chip">Tabela de decupagem</span>
+                <span class="board-chip">Revisão assistindo</span>
+              </div>
+              <p class="board-body">Entra o vídeo bruto falando para a câmera e saem legendas, adesivos, B-roll e efeitos sonoros juntos. <strong>Para trocar o estilo, basta trocar o vídeo de referência.</strong></p>
+              <p class="board-foot">Indicado para: vídeos completos falando para a câmera e produção diária com avatar digital.</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">+</span>
+                <span class="board-tag-pill tone-emerald">Combo completo</span>
+              </div>
+              <h3 class="board-title">Juntando os três em sequência</h3>
+              <p class="board-sub">Peças &rarr; Talking-head &rarr; Acabamento fino</p>
+              <p class="board-body">Use o 02 para fabricar peças de motion, o 03 para cortar o talking-head, jogue tudo no Editroom para alinhar e <strong>você só cuida da revisão final</strong>.</p>
+              <p class="board-foot">Meu uso real: 02 para vídeos chamativos no X, 03 para talking-head do dia a dia e 01 quando quero gravar o processo ou refinar na mão.</p>
+            </div>
+          </div>
+
+          <details class="orig-details">
+            <summary>
+              <span>Ver infográfico original em chinês (Seção 05)</span>
+              <span>Abrir imagem</span>
+            </summary>
+            <img class="zoomable" src="midia/imagem-06.jpg" alt="Infográfico original em chinês comparando os três métodos de edição no Gemini 4 Neon">
+          </details>
+
+          <!-- SECTION 06 -->
+          <h2 id="sec-06"><span class="sec-num">06</span>6 cuidados antes de começar (com comando de um clique)</h2>
+
+          <p>Tudo que eu listei abaixo saiu dos tropeços destas duas semanas usando um Mac Intel com 8 GB de RAM. Seguir isso corta boa parte do retrabalho:</p>
+
+          <div class="board-grid">
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">01</span>
+                <span class="board-tag-pill tone-blue">Neon vs Carbon</span>
+              </div>
+              <h3 class="board-title">Escolha o modelo Neon</h3>
+              <p class="board-sub">Serve tanto para motion quanto para edição</p>
+              <p class="board-body">Teste do @zjucat7: o Carbon escreve textos melhores, mas <strong>para motion graphics o Neon é mais forte</strong>. Assinantes Pro têm acesso aos dois.</p>
+              <p class="board-foot">Fonte: tutorial de Neon do @zjucat7</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">02</span>
+                <span class="board-tag-pill tone-purple">High &rarr; XHigh</span>
+              </div>
+              <h3 class="board-title">Comece no nível High</h3>
+              <p class="board-sub">Rascunho em High, versão final em XHigh</p>
+              <p class="board-body">Intensidade baixa deixa passar detalhes do vídeo de referência. No meu uso, <strong>a cota praticamente não acaba</strong>, desde que você não ative modos pesados como swarm ou boost.</p>
+              <p class="board-foot">Na prática: dá para usar tranquilo no dia a dia</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">03</span>
+                <span class="board-tag-pill tone-rose">Memória RAM</span>
+              </div>
+              <h3 class="board-title">Renderize um vídeo por vez</h3>
+              <p class="board-sub">Até Mac de 8 GB exporta 1080p a 60 fps</p>
+              <p class="board-body">Um vertical de 18 s leva 2 min 30 s; um horizontal de 22 s passa pouco de 4 min. <strong>Renderizou dois ao mesmo tempo, a memória estoura na hora.</strong></p>
+              <p class="board-foot">Dica: peça para usar canvas 2D em vez de abrir vários canvas 3D</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">04</span>
+                <span class="board-tag-pill tone-blue">/clear</span>
+              </div>
+              <h3 class="board-title">Troque de etapa com /clear</h3>
+              <p class="board-sub">Menos histórico acumulado = respostas melhores</p>
+              <p class="board-body">Terminou o visual e vai partir para o som? Limpe o contexto antes. A conversa antiga não ajuda na fase nova e <strong>acaba deixando o modelo mais lento de raciocínio</strong>.</p>
+              <p class="board-foot">Fonte: hábito do @zjucat7</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">05</span>
+                <span class="board-tag-pill tone-emerald">Escopo local</span>
+              </div>
+              <h3 class="board-title">Instale skills só no projeto</h3>
+              <p class="board-sub">Evite instalar no modo global</p>
+              <p class="board-body">Instalando globalmente, todos os seus outros projetos carregam essas skills junto. <strong>Peça para instalar apenas na pasta atual</strong> para não poluir projetos que não são de vídeo.</p>
+              <p class="board-foot">Fonte: hábito do @zjucat7</p>
+            </div>
+
+            <div class="board-card">
+              <div class="board-card-top">
+                <span class="board-num">06</span>
+                <span class="board-tag-pill tone-amber">git commit</span>
+              </div>
+              <h3 class="board-title">Salve cada passo no git</h3>
+              <p class="board-sub">Deu errado? Uma frase volta atrás</p>
+              <p class="board-body">Aprovou uma rodada, peça um commit. <strong>Se um ajuste depois quebrar o projeto, você não recomeça do zero.</strong></p>
+              <p class="board-foot">Tempo médio: ~30 min num talking-head, ~40 min na parede de motion</p>
+            </div>
+          </div>
+
+          <details class="orig-details">
+            <summary>
+              <span>Ver infográfico original em chinês (Seção 06)</span>
+              <span>Abrir imagem</span>
+            </summary>
+            <img class="zoomable" src="midia/imagem-01.jpg" alt="Infográfico original em chinês com os 6 cuidados antes de editar vídeo no Gemini 4 Neon">
+          </details>
+
+          <p>Mais dois recados que não couberam na imagem:</p>
+          <ul>
+            <li><strong>Prefira a versão de linha de comando.</strong> Eu senti o Neon um pouco mais devagar rodando dentro do aplicativo visual do Antigravity (o app atualiza direto, então pode já ter melhorado, não testei de novo). No terminal você pelo menos enxerga cada passo acontecendo.</li>
+            <li><strong>Não precisa ficar paranóico com limite.</strong> Sou assinante Pro, usei à vontade nas últimas duas semanas e não zerei a cota nenhuma vez, porque ela renova com frequência. Só evite ligar modos paralelos pesados como swarm ou boost.</li>
+          </ul>
+
+          <p>Para fechar, um truque que o @zjucat7 ensinou e eu uso todo dia: criar um atalho (alias) para o Antigravity CLI já abrir direto no Neon com aprovação automática de ações, para tarefas longas rodarem sem você ficar clicando em "confirmar".</p>
+          <p>Empacotei tudo em uma linha só. Copie e rode uma vez no terminal:</p>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-lang">Bash / Zsh · Atalho de inicialização</span>
+              <button class="copy-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre>echo "alias neon='agy --model gemini-4-neon-high --dangerously-skip-permissions'" &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</pre>
+          </div>
+
+          <p>Depois disso, basta digitar <code>neon</code> em qualquer pasta para abrir o Antigravity já configurado no Neon em modo automático. Quer subir para XHigh? Só trocar <code>high</code> por <code>xhigh</code> no comando.</p>
+
+          <div class="note-box is-warning">
+            <strong>Atenção:</strong> no modo automático ele edita arquivos e roda comandos sem pedir confirmação. Crie uma pasta separada só para os seus vídeos e use o atalho apenas lá dentro.
+          </div>
+
+          <!-- CLOSING -->
+          <section class="closing-card" id="sec-fim">
+            <h2>Por fim</h2>
+            <p>Olhando de volta para os três métodos, no fundo todos giram em torno da mesma ideia.</p>
+            <p>No Editroom, ele precisa entender os clipes para saber onde encaixar cada um. No motion graphics, ele olha um repositório ou vídeo para desenhar igual. No talking-head, ele assiste ao vídeo do Gouge uma vez e monta o estilo inteiro.</p>
+            <p><strong>O que você mostra para ele vira o que ele entrega.</strong> Um prompt gigante nunca bate jogar um bom vídeo de referência na mesa.</p>
+            <p>Por isso, hoje na edição, o que mais vale não é saber todos os atalhos do CapCut, e sim ter repertório visual: saber o que fica bonito, encontrar boas referências e dar a última conferida no corte.</p>
+            <p>O resto, deixa com o Neon.</p>
+            <p>Se você também editar algum vídeo legal com o Gemini 4, joga lá nos comentários do post original para eu ver.</p>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>Artigo original por <a href="https://x.com/leaf_sanren" target="_blank" rel="noopener noreferrer">Leaf Yeah! (@leaf_sanren)</a> &middot; Tradução para português com todas as mídias salvas localmente.</span>
+    <span>Tipografia: Poppins &middot; <a href="artigo-traduzido.md">Versão em Markdown</a></span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Fechar imagem">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
